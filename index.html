@@ -291,6 +291,18 @@
             font-weight: 800;
 
             white-space: nowrap;
+            transition: transform .25s ease;
+        }
+
+
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+
+
+        .logo:hover .logo-mark {
+            transform: rotate(-8deg) scale(1.08);
+            box-shadow: 0 14px 36px rgba(14,165,233,.42);
         }
 
 
@@ -316,48 +328,98 @@
 
             font-size: 14px;
             font-weight: 900;
+            transition: transform .3s ease, box-shadow .3s ease;
         }
 
         .logo-mark img {
             width: 28px;
             height: 28px;
-            object-fit: contain;
+            object-fit: cover;
         }
 
 
         .nav-links {
+            position: fixed;
+            top: 82px;
+            right: max(20px, calc((100vw - 1180px) / 2));
+            width: min(280px, calc(100vw - 28px));
+
             display: flex;
-            align-items: center;
-            gap: 7px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface-solid);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            max-height: calc(100vh - 104px);
+            overflow-y: auto;
+
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-10px) scale(0.97);
+            transition:
+                opacity .25s ease,
+                transform .25s ease,
+                visibility .25s ease;
+        }
+
+
+        [dir="rtl"] .nav-links {
+            right: auto;
+            left: max(20px, calc((100vw - 1180px) / 2));
+        }
+
+
+        .nav-links.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
         }
 
 
         .nav-links a {
             position: relative;
 
-            padding: 9px 13px;
+            padding: 11px 14px;
 
             color: var(--muted);
 
             font-size: 14px;
             font-weight: 600;
+            white-space: nowrap;
 
-            border-radius: 10px;
+            border-radius: 11px;
 
             transition:
                 color .2s ease,
-                background .2s ease;
+                background .2s ease,
+                transform .2s ease;
         }
 
 
         .nav-links a:hover {
             color: var(--primary);
-            background: rgba(14,165,233,.07);
+            background: rgba(14,165,233,.09);
+            transform: translateX(5px);
+        }
+
+
+        [dir="rtl"] .nav-links a:hover {
+            transform: translateX(-5px);
         }
 
 
         .nav-links a.active {
             color: var(--primary);
+            background: rgba(14,165,233,.08);
         }
 
 
@@ -393,14 +455,15 @@
 
 
         .icon-btn:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.06);
             color: var(--primary);
             border-color: var(--primary);
+            box-shadow: 0 8px 22px rgba(14,165,233,.18);
         }
 
 
         .menu-btn {
-            display: none;
+            display: grid;
             font-size: 20px;
         }
 
@@ -518,6 +581,8 @@
 
 
         .btn {
+            position: relative;
+            overflow: hidden;
             min-height: 48px;
 
             display: inline-flex;
@@ -532,26 +597,37 @@
             font-weight: 800;
 
             transition:
-                transform .2s ease,
-                box-shadow .2s ease,
-                border-color .2s ease;
+                transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease,
+                background .25s ease;
+        }
+
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,.28) 50%, transparent 75%);
+            transform: translateX(-120%);
+            transition: transform .55s ease;
+            pointer-events: none;
+        }
+
+
+        .btn:hover::after {
+            transform: translateX(120%);
         }
 
 
         .btn:hover {
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.02);
         }
 
 
         .btn-primary {
             color: white;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary),
-                    var(--primary-dark)
-                );
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
 
             box-shadow:
                 0 12px 35px
@@ -1024,24 +1100,51 @@
 
 
         .project-card {
+            position: relative;
             overflow: hidden;
+            border-radius: 22px;
+            background: linear-gradient(155deg, var(--surface), rgba(14,165,233,.025));
+            box-shadow: 0 14px 34px rgba(0,0,0,.1);
 
             transition:
-                transform .25s ease,
-                border-color .25s ease,
-                opacity .2s ease;
+                transform .38s cubic-bezier(.2,.8,.2,1),
+                border-color .3s ease,
+                box-shadow .35s ease,
+                background .35s ease;
+        }
+
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            inset: 0 0 auto;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), #8b5cf6, #06b6d4);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s ease;
         }
 
 
         .project-card:hover {
-            transform: translateY(-7px);
-            border-color:
-                rgba(14,165,233,.4);
+            transform: translateY(-9px) scale(1.012);
+            border-color: rgba(14,165,233,.42);
+            box-shadow: 0 26px 58px rgba(14,165,233,.16);
+        }
+
+
+        .project-card:hover::before {
+            transform: scaleX(1);
         }
 
 
         .project-image {
-            height: 180px;
+            position: relative;
+            aspect-ratio: 2 / 1;
+            height: auto;
+            overflow: hidden;
+            isolation: isolate;
 
             display: grid;
             place-items: center;
@@ -1055,6 +1158,42 @@
 
             border-bottom:
                 1px solid var(--border);
+        }
+
+
+        .project-image > img {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.001);
+            transition: transform .75s cubic-bezier(.2,.75,.25,1), filter .5s ease;
+            will-change: transform;
+        }
+
+
+        .project-image::after {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(4,10,20,.02) 45%, rgba(4,10,20,.34));
+            opacity: .48;
+            transition: opacity .4s ease;
+        }
+
+
+        .project-card:hover .project-image > img {
+            transform: scale(1.085);
+            filter: saturate(1.12) contrast(1.035);
+        }
+
+
+        .project-card:hover .project-image::after {
+            opacity: .8;
         }
 
 
@@ -1088,13 +1227,22 @@
 
 
         .project-body {
-            padding: 24px;
+            position: relative;
+            padding: 22px 23px 23px;
         }
 
 
         .project-body h3 {
-            font-size: 19px;
-            margin-bottom: 11px;
+            font-size: 18px;
+            letter-spacing: -.35px;
+            margin-bottom: 9px;
+            transition: color .25s ease, transform .25s ease;
+        }
+
+
+        .project-card:hover .project-body h3 {
+            color: var(--primary);
+            transform: translateX(2px);
         }
 
 
@@ -1156,17 +1304,20 @@
             font-weight: 800;
 
             transition:
-                color .2s ease,
-                border-color .2s ease,
-                background .2s ease;
+                transform .25s ease,
+                color .25s ease,
+                border-color .25s ease,
+                background .25s ease,
+                box-shadow .25s ease;
         }
 
 
         .project-link:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-            background:
-                rgba(14,165,233,.05);
+            transform: translateY(-2px);
+            color: white;
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--primary), #06b6d4);
+            box-shadow: 0 8px 20px rgba(14,165,233,.2);
         }
 
 
@@ -1338,6 +1489,18 @@
 
             font-size: 20px;
             font-weight: 900;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+
+        .cert-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 11px;
+            padding: 4px;
+            background: #fff;
         }
 
 
@@ -1366,18 +1529,29 @@
         .verify {
             display: inline-flex;
             align-items: center;
-
+            justify-content: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 0 17px;
+            border: 1px solid rgba(14, 165, 233, .28);
+            border-radius: 13px;
             color: var(--primary);
-
-            font-size: 12px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, .12), rgba(6, 182, 212, .06));
+            box-shadow: 0 8px 22px rgba(14, 165, 233, .08);
+            font-size: 13px;
             font-weight: 900;
-
             cursor: pointer;
+            text-decoration: none;
+            transition: transform .22s ease, border-color .22s ease, color .22s ease, background .22s ease, box-shadow .22s ease;
         }
 
 
         .verify:hover {
-            text-decoration: underline;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), #06b6d4);
+            box-shadow: 0 12px 28px rgba(14, 165, 233, .24);
         }
 
 
@@ -1967,44 +2141,17 @@
             }
 
 
-            .nav-links {
-                position: fixed;
-
+            .nav-links,
+            [dir="rtl"] .nav-links {
                 top: 73px;
                 left: 14px;
                 right: 14px;
-
-                display: none;
-
-                flex-direction: column;
-                align-items: stretch;
-
-                padding: 12px;
-
-                border:
-                    1px solid var(--border);
-
-                border-radius: 18px;
-
-                background:
-                    var(--surface-solid);
-
-                box-shadow: var(--shadow);
-            }
-
-
-            .nav-links.open {
-                display: flex;
+                width: auto;
             }
 
 
             .nav-links a {
                 padding: 13px;
-            }
-
-
-            .menu-btn {
-                display: grid;
             }
 
 
@@ -2212,8 +2359,17 @@
 
     position: relative;
     overflow: hidden;
+    border-radius: 32px;
 
     transition: .35s ease;
+}
+
+.sketchfab-preview > img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    border-radius: inherit;
 }
 
 .sketchfab-preview:hover {
@@ -2491,7 +2647,16 @@
 }
 
 .featured-project-card .featured-project-icon {
+    border-radius: 50%;
+    overflow: hidden;
     box-shadow: inset 0 0 30px color-mix(in srgb, var(--project-accent, #8b5cf6) 8%, transparent);
+}
+
+.featured-project-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 
@@ -2748,6 +2913,711 @@
     }
 }
 
+/* =====================================================
+   CUSTOM CIRCULAR CURSOR & DISTINCTIVE HOVERS
+   ===================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    html, body, a, button, .filter-btn, .verify, .project-card, .featured-project-card, .cert-card, .exp-card, .research-card, .honor-card, .model-card, .skill, .stat, .info-row, .tag, .social {
+        cursor: none !important;
+    }
+}
+
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid var(--primary);
+    background: rgba(14, 165, 233, 0.12);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: left, top, width, height, transform;
+    transition:
+        width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.2s ease,
+        transform 0.12s ease;
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.28);
+}
+
+.custom-cursor::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    opacity: .42;
+    animation: cursor-orbit 2.4s ease-in-out infinite;
+}
+
+@keyframes cursor-orbit {
+    0%, 100% { transform: scale(.88); opacity: .22; }
+    50% { transform: scale(1.14); opacity: .55; }
+}
+
+.custom-cursor.is-visible {
+    opacity: 1;
+}
+
+.custom-cursor-label {
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    padding: 0 10px;
+}
+
+.custom-cursor.has-label .custom-cursor-label {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.custom-cursor.is-hover {
+    width: 44px;
+    height: 44px;
+    background: rgba(14, 165, 233, 0.22);
+    box-shadow: 0 0 26px rgba(14, 165, 233, 0.45);
+    color: #38bdf8;
+    animation: cursor-pulse .9s ease-in-out infinite alternate;
+}
+
+@keyframes cursor-pulse {
+    to { box-shadow: 0 0 38px rgba(14, 165, 233, .7); }
+}
+
+.custom-cursor.is-btn {
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: transparent;
+    box-shadow: 0 10px 30px rgba(14, 165, 233, 0.45);
+}
+
+.custom-cursor.is-project {
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 34px rgba(99, 102, 241, 0.45);
+}
+
+.custom-cursor.is-cert {
+    width: 76px;
+    height: 76px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.45);
+}
+
+.custom-cursor.is-research {
+    width: 78px;
+    height: 78px;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 32px rgba(139, 92, 246, 0.45);
+}
+
+.custom-cursor.is-honor {
+    width: 82px;
+    height: 82px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 12px 34px rgba(245, 158, 11, 0.5);
+}
+
+.custom-cursor.is-exp {
+    width: 74px;
+    height: 74px;
+    background: linear-gradient(135deg, #06b6d4, #0284c7);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 30px rgba(6, 182, 212, 0.45);
+}
+
+.custom-cursor.is-model {
+    width: 74px;
+    height: 74px;
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 32px rgba(20, 184, 166, 0.45);
+}
+
+.custom-cursor.is-social {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #0284c7, #22d3ee);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 28px rgba(34, 211, 238, 0.4);
+}
+
+.custom-cursor.is-click {
+    transform: translate(-50%, -50%) scale(0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .custom-cursor::before, .custom-cursor.is-hover { animation: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .custom-cursor {
+        display: none !important;
+    }
+}
+
+/* Distinctive Hover Effects Across Elements */
+
+.stat {
+    transition: transform .3s ease, background .3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-4px);
+    background: radial-gradient(circle at center, rgba(14,165,233,.1), transparent 75%);
+}
+
+.stat:hover .stat-number {
+    transform: scale(1.12);
+    text-shadow: 0 0 22px rgba(14,165,233,.35);
+}
+
+.stat-number {
+    transition: transform .3s ease, text-shadow .3s ease;
+}
+
+.about-card,
+.cv-card,
+.cv-mini,
+.contact-card,
+.cert-card,
+.model-card {
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.about-card:hover,
+.cv-card:hover,
+.cv-mini:hover,
+.contact-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(14,165,233,.38);
+    box-shadow: 0 24px 60px rgba(14,165,233,.12);
+}
+
+.info-row {
+    transition: transform .25s ease, padding .25s ease, color .25s ease;
+    border-radius: 10px;
+}
+
+.info-row:hover {
+    transform: translateX(6px);
+    color: var(--primary);
+}
+
+[dir="rtl"] .info-row:hover {
+    transform: translateX(-6px);
+}
+
+.skill:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(14,165,233,.12);
+}
+
+.skill-icon {
+    transition: transform .3s ease, background .3s ease, color .3s ease;
+}
+
+.skill:hover .skill-icon {
+    transform: rotate(-6deg) scale(1.1);
+    background: var(--primary);
+    color: white;
+}
+
+.tag {
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+.tag:hover {
+    transform: translateY(-2px) scale(1.06);
+    background: var(--primary);
+    color: white;
+}
+
+.project-link:hover {
+    transform: translateY(-2px);
+    color: white;
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.cert-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(16, 185, 129, .45);
+    box-shadow: 0 24px 55px rgba(16, 185, 129, .14);
+}
+
+.cert-logo {
+    transition: transform .35s ease;
+}
+
+.cert-card:hover .cert-logo {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.exp-logo {
+    transition: transform .35s ease;
+}
+
+.exp-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(6, 182, 212, .45);
+    box-shadow: 0 20px 50px rgba(6, 182, 212, .14);
+}
+
+.exp-card:hover .exp-logo {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.research-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* Compact editorial layout for research, career, and community sections */
+#research .section-heading-row,
+#experience .section-heading-row,
+#volunteering .section-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+#honors .section-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+#honors .section-heading {
+    max-width: 680px;
+    margin: 0;
+}
+
+#honors .eyebrow {
+    margin-bottom: 9px;
+    padding: 6px 10px;
+    border: 1px solid rgba(245, 158, 11, .2);
+    border-radius: 999px;
+    background: rgba(245, 158, 11, .08);
+    color: #fbbf24;
+    font-size: 10px;
+    letter-spacing: 1.35px;
+}
+
+#honors .section-heading h2 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 3.4vw, 43px);
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+}
+
+#honors .section-heading p {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.honors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.honor-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 142px;
+    padding: 24px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--surface), rgba(245, 158, 11, .045));
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+}
+
+.honor-card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -55px;
+    bottom: -76px;
+    border-radius: 50%;
+    background: rgba(245, 158, 11, .1);
+    filter: blur(3px);
+    transition: transform .4s ease;
+}
+
+.honor-card:hover::after { transform: scale(1.6); }
+
+.honor-medal {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(245, 158, 11, .2);
+    border-radius: 19px;
+    background: linear-gradient(145deg, rgba(245, 158, 11, .17), rgba(234, 88, 12, .08));
+    font-size: 29px;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, .1);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+}
+
+.honor-card:hover .honor-medal {
+    transform: translateY(-4px) rotate(-8deg) scale(1.08);
+    box-shadow: 0 13px 28px rgba(245, 158, 11, .2);
+}
+
+.honor-info { position: relative; z-index: 1; min-width: 0; }
+
+.honor-info h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.honor-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    #honors .section-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .honors-grid { grid-template-columns: 1fr; }
+}
+
+#research .section-heading,
+#experience .section-heading,
+#volunteering .section-heading {
+    max-width: 680px;
+    margin: 0;
+}
+
+#research .eyebrow,
+#experience .eyebrow,
+#volunteering .eyebrow {
+    margin-bottom: 9px;
+    padding: 6px 10px;
+    border: 1px solid rgba(14, 165, 233, .18);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, .07);
+    font-size: 10px;
+    letter-spacing: 1.35px;
+}
+
+#research .section-heading h2,
+#experience .section-heading h2,
+#volunteering .section-heading h2 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 3.4vw, 43px);
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+}
+
+#research .section-heading p,
+#experience .section-heading p,
+#volunteering .section-heading p {
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.research-card {
+    min-height: 250px;
+    padding: 25px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, var(--surface), rgba(139, 92, 246, .035));
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+}
+
+.research-card h3 {
+    max-width: 520px;
+    margin: 15px 0 10px;
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.35;
+    letter-spacing: -.35px;
+}
+
+.research-card p {
+    max-width: 570px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.research-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: #b7a3ff;
+    background: rgba(139, 92, 246, .11);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.experience-grid,
+.volunteering-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.volunteering-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.exp-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 126px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, var(--surface), rgba(6, 182, 212, .025));
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s ease, box-shadow .28s ease;
+}
+
+.exp-logo {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(255,255,255,.055);
+}
+
+.exp-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+    border-radius: 11px;
+}
+
+.exp-info { min-width: 0; }
+
+.exp-info h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.exp-company {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+#volunteering .exp-card {
+    min-height: 145px;
+    padding: 24px;
+    border-color: rgba(16, 185, 129, .14);
+    background: linear-gradient(135deg, var(--surface), rgba(16, 185, 129, .055));
+}
+
+#volunteering .exp-card:hover {
+    border-color: rgba(16, 185, 129, .5);
+    box-shadow: 0 20px 45px rgba(16, 185, 129, .12);
+}
+
+@media (max-width: 760px) {
+    #research .section-heading-row,
+    #experience .section-heading-row,
+    #volunteering .section-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .research-grid,
+    .experience-grid,
+    .volunteering-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-card { min-height: 0; padding: 21px; }
+}
+
+.research-card > div:last-child {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.research-card .verify {
+    min-height: 42px;
+    padding: 5px 7px 5px 16px;
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    background: var(--surface);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .08);
+    font-size: 12px;
+    letter-spacing: .025em;
+}
+
+.research-card .verify::after {
+    content: "↗";
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #06b6d4);
+    font-size: 15px;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.research-card .verify:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 10px 24px rgba(14, 165, 233, .16);
+}
+
+.research-card .verify:hover::after {
+    transform: rotate(45deg) scale(1.08);
+}
+
+.research-show-all {
+    flex: 0 0 auto;
+    gap: 10px;
+    border-radius: 999px;
+}
+
+.research-show-all::after {
+    content: "↗";
+    transition: transform .25s ease;
+}
+
+.research-show-all:hover::after {
+    transform: translate(2px, -2px);
+}
+
+.research-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s ease;
+}
+
+.research-card:hover::before {
+    transform: scaleX(1);
+}
+
+.research-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, .45);
+    box-shadow: 0 24px 55px rgba(139, 92, 246, .15);
+}
+
+.honor-medal {
+    transition: transform .35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.honor-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(245, 158, 11, .5);
+    box-shadow: 0 22px 50px rgba(245, 158, 11, .16);
+}
+
+.honor-card:hover .honor-medal {
+    transform: scale(1.18) rotate(-8deg);
+}
+
+.model-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(20, 184, 166, .45);
+    box-shadow: 0 24px 55px rgba(20, 184, 166, .15);
+}
+
+.cv-point {
+    transition: transform .25s ease, border-color .25s ease, color .25s ease, background .25s ease;
+}
+
+.cv-point:hover {
+    transform: translateX(4px);
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(14,165,233,.06);
+}
+
+[dir="rtl"] .cv-point:hover {
+    transform: translateX(-4px);
+}
+
+.social:hover {
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-3px) scale(1.05);
+    background: var(--primary);
+    box-shadow: 0 10px 25px rgba(14,165,233,.25);
+}
+
     </style>
 
 </head>
@@ -2782,7 +3652,7 @@
         <a href="#home" class="logo">
 
             <div class="logo-mark">
-                <img src="images/logo.png" alt="Shehab Saad logo">
+                <img src="images/logo.png" alt="Shehab Saad logo" decoding="async" fetchpriority="high">
             </div>
 
             <div>
@@ -2802,16 +3672,36 @@
                 About
             </a>
 
+            <a href="#experience" data-i18n="experience">
+                Experience
+            </a>
+
             <a href="#projects" data-i18n="projects">
                 Projects
+            </a>
+
+            <a href="#research" data-i18n="research">
+                Research
+            </a>
+
+            <a href="#honors" data-i18n="honors">
+                Honors
             </a>
 
             <a href="#certificates" data-i18n="certificates">
                 Certificates
             </a>
 
+            <a href="#volunteering" data-i18n="volunteering">
+                Volunteering
+            </a>
+
             <a href="#models" data-i18n="models">
                 3D Models
+            </a>
+
+            <a href="#resume" data-i18n="resume">
+                Resume
             </a>
 
             <a href="#contact" data-i18n="contact">
@@ -2967,7 +3857,7 @@
 
 
                     <div class="profile-avatar">
-                        <img src="images/logo.png" alt="Shehab Saad logo">
+                        <img src="images/logo.png" alt="Shehab Saad logo" decoding="async" fetchpriority="high">
                     </div>
 
 
@@ -3017,48 +3907,14 @@
             <div class="stat">
 
                 <div class="stat-number">
-                    10+
-                </div>
-
-                <div
-                    class="stat-label"
-                    data-i18n="projectsCount">
-
-                    Projects
-
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-number">
                     5+
                 </div>
 
                 <div
                     class="stat-label"
-                    data-i18n="gamesCount">
+                    data-i18n="organizationsCount">
 
-                    Games
-
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-number">
-                    3+
-                </div>
-
-                <div
-                    class="stat-label"
-                    data-i18n="appsCount">
-
-                    Apps
+                    Organizations
 
                 </div>
 
@@ -3076,6 +3932,40 @@
                     data-i18n="ideasCount">
 
                     Ideas
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-number">
+                    1000s
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="impactedCount">
+
+                    People Impacted
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-number">
+                    4
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="awardsCount">
+
+                    Awards &amp; Achievements
 
                 </div>
 
@@ -3385,6 +4275,104 @@
 
 
 <!-- =========================================================
+     EXPERIENCE
+     ========================================================= -->
+
+<section id="experience">
+
+    <div class="container">
+
+        <div class="section-heading-row reveal">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    Career
+                </span>
+
+                <h2>
+                    Experience
+                </h2>
+
+                <p>
+                    Selected roles across software, research, and game development.
+                </p>
+
+            </div>
+
+            <a
+                href="https://www.linkedin.com/in/shehab-saad-b8a316341/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary show-all-btn">
+
+                Show All →
+
+            </a>
+
+        </div>
+
+
+        <div class="experience-grid">
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/experience/vytron-systems.png" alt="Vytron Systems logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Front End Developer</h3>
+                    <div class="exp-company">Vytron Systems</div>
+                </div>
+            </div>
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/experience/juniors.png" alt="Juniors logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Web Developer Intern</h3>
+                    <div class="exp-company">Juniors</div>
+                </div>
+            </div>
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/experience/zetheta.png" alt="Zetheta logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Front End Developer Intern</h3>
+                    <div class="exp-company">Zetheta</div>
+                </div>
+            </div>
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/experience/shadowcore-games.png" alt="ShadowCore Games logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Founder &amp; Lead Developer</h3>
+                    <div class="exp-company">ShadowCore Games</div>
+                </div>
+            </div>
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/experience/isyc.png" alt="International Science Youth Community (ISYC) logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Research &amp; Projects Member/Organizer</h3>
+                    <div class="exp-company">International Science Youth Community (ISYC)</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
      PROJECTS
      ========================================================= -->
 
@@ -3392,7 +4380,9 @@
 
     <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading-row reveal">
+
+          <div class="section-heading">
             <span class="eyebrow" data-i18n="portfolio">
                 Portfolio
             </span>
@@ -3421,7 +4411,9 @@
                 <a href="https://gameverse-sandy.vercel.app/"
                    target="_blank"
                    class="featured-project-card featured-gameverse">
-                    <div class="featured-project-icon">🎮</div>
+                    <div class="featured-project-icon">
+                        <img src="images/featured/gameverse.png" alt="GameVerse icon" loading="lazy" decoding="async">
+                    </div>
                     <div class="featured-project-info">
                         <span class="featured-project-label">Featured App</span>
                         <h3>GameVerse</h3>
@@ -3434,7 +4426,9 @@
                 <a href="https://vora.rf.gd"
                    target="_blank"
                    class="featured-project-card featured-vora">
-                    <div class="featured-project-icon">📰</div>
+                    <div class="featured-project-icon">
+                        <img src="images/featured/vora.png" alt="Vora Magazine icon" loading="lazy" decoding="async">
+                    </div>
                     <div class="featured-project-info">
                         <span class="featured-project-label">Featured Website</span>
                         <h3>Vora Magazine</h3>
@@ -3447,7 +4441,9 @@
                 <a href="https://lamma.is-local.host/"
                    target="_blank"
                    class="featured-project-card featured-lamma">
-                    <div class="featured-project-icon">👥</div>
+                    <div class="featured-project-icon">
+                        <img src="images/featured/lamma.png" alt="Lamma icon" loading="lazy" decoding="async">
+                    </div>
                     <div class="featured-project-info">
                         <span class="featured-project-label">Featured App</span>
                         <h3>Lamma</h3>
@@ -3460,7 +4456,9 @@
                 <a href="https://connect-61on.onrender.com/"
                    target="_blank"
                    class="featured-project-card featured-connect">
-                    <div class="featured-project-icon">🔗</div>
+                    <div class="featured-project-icon">
+                        <img src="images/featured/connect.png" alt="Connect icon" loading="lazy" decoding="async">
+                    </div>
                     <div class="featured-project-info">
                         <span class="featured-project-label">Featured App</span>
                         <h3>Connect</h3>
@@ -3472,7 +4470,9 @@
                 <!-- BENAA -->
                 <div class="featured-project-card featured-benaa coming-soon-card">
                     <div class="benaa-glow"></div>
-                    <div class="featured-project-icon">🏗️</div>
+                    <div class="featured-project-icon">
+                        <img src="images/featured/benaa.png" alt="Benaa icon" loading="lazy" decoding="async">
+                    </div>
                     <div class="featured-project-info">
                         <span class="featured-project-label coming-soon-label">
                             <span class="coming-soon-dot"></span>
@@ -3523,7 +4523,7 @@
                 <!-- THRONE OF SHADOWS -->
                 <article class="card project-card reveal" data-category="game">
                     <div class="project-image">
-                        <div class="project-icon">👑</div>
+                        <img src="images/projects/throne-of-shadows.jpg" alt="Throne of Shadows banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Throne of Shadows</h3>
@@ -3547,7 +4547,7 @@
                 <!-- FOOTBALL SIMULATOR -->
                 <article class="card project-card reveal" data-category="game">
                     <div class="project-image">
-                        <div class="project-icon">⚽</div>
+                        <img src="images/projects/football-simulator.jpg" alt="Football Simulator banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Football Simulator</h3>
@@ -3570,7 +4570,7 @@
                 <!-- PIXEL KICK -->
                 <article class="card project-card reveal" data-category="game">
                     <div class="project-image">
-                        <div class="project-icon">🥅</div>
+                        <img src="images/projects/pixel-kick.jpg" alt="Pixel Kick banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Pixel Kick</h3>
@@ -3593,7 +4593,7 @@
                 <!-- CYBERFLIP -->
                 <article class="card project-card reveal" data-category="game">
                     <div class="project-image">
-                        <div class="project-icon">🕹</div>
+                        <img src="images/projects/cyberflip.jpg" alt="CyberFlip banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>CyberFlip</h3>
@@ -3616,7 +4616,7 @@
                 <!-- ENNABI GRILL -->
                 <article class="card project-card reveal" data-category="web">
                     <div class="project-image">
-                        <div class="project-icon">🍽</div>
+                        <img src="images/projects/ennabi-grill.jpg" alt="Ennabi Grill banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Ennabi Grill</h3>
@@ -3639,7 +4639,7 @@
                 <!-- EMOGO -->
                 <article class="card project-card reveal" data-category="web">
                     <div class="project-image">
-                        <div class="project-icon">😀</div>
+                        <img src="images/projects/emogo.jpg" alt="EmoGo banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>EmoGo</h3>
@@ -3662,7 +4662,7 @@
                 <!-- VORA MAGAZINE -->
                 <article class="card project-card reveal" data-category="web">
                     <div class="project-image">
-                        <div class="project-icon">📰</div>
+                        <img src="images/projects/vora-magazine.jpg" alt="Vora Magazine banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Vora Magazine</h3>
@@ -3685,7 +4685,7 @@
                 <!-- AZEM ALQURAN -->
                 <article class="card project-card reveal" data-category="web">
                     <div class="project-image">
-                        <div class="project-icon">📖</div>
+                        <img src="images/projects/azem-alquran.jpg" alt="Azem Alquran banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Azem Alquran</h3>
@@ -3708,7 +4708,7 @@
                 <!-- SHEHAB ONLINE SHOP -->
                 <article class="card project-card reveal" data-category="web">
                     <div class="project-image">
-                        <div class="project-icon">🛒</div>
+                        <img src="images/projects/shehab-online-shop.jpg" alt="Shehab Online Shop banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Shehab Online Shop</h3>
@@ -3731,7 +4731,7 @@
                 <!-- GAMEVERSE -->
                 <article class="card project-card reveal" data-category="app">
                     <div class="project-image">
-                        <div class="project-icon">🎮</div>
+                        <img src="images/projects/gameverse.jpg" alt="GameVerse banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>GameVerse</h3>
@@ -3754,7 +4754,7 @@
                 <!-- READLY -->
                 <article class="card project-card reveal" data-category="app">
                     <div class="project-image">
-                        <div class="project-icon">📚</div>
+                        <img src="images/projects/readly.jpg" alt="Readly banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Readly</h3>
@@ -3777,7 +4777,7 @@
                 <!-- LAMMA -->
                 <article class="card project-card reveal" data-category="app">
                     <div class="project-image">
-                        <div class="project-icon">👥</div>
+                        <img src="images/projects/lamma.jpg" alt="Lamma banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Lamma</h3>
@@ -3800,7 +4800,7 @@
                 <!-- CONNECT -->
                 <article class="card project-card reveal" data-category="app">
                     <div class="project-image">
-                        <div class="project-icon">🔗</div>
+                        <img src="images/projects/connect.jpg" alt="Connect banner" loading="lazy" decoding="async">
                     </div>
                     <div class="project-body">
                         <h3>Connect</h3>
@@ -3823,7 +4823,7 @@
                 <!-- BENAA -->
                 <article class="card project-card reveal" data-category="app">
                     <div class="project-image project-image-coming-soon">
-                        <div class="project-icon">🏗️</div>
+                        <img src="images/projects/benaa.jpg" alt="Benaa banner" loading="lazy" decoding="async">
                         <span class="project-coming-soon">COMING SOON</span>
                     </div>
                     <div class="project-body">
@@ -3849,6 +4849,153 @@
 
 
 <!-- =========================================================
+     RESEARCH
+     ========================================================= -->
+
+<section id="research">
+
+    <div class="container">
+
+        <div class="section-heading-row reveal">
+
+          <div class="section-heading">
+
+            <span class="eyebrow">
+                Publications
+            </span>
+
+            <h2>
+                Research &amp; Papers
+            </h2>
+
+            <p>
+                Two papers on neural networks and software performance.
+            </p>
+
+          </div>
+
+          <a
+              href="https://www.linkedin.com/in/shehab-saad-b8a316341/details/publications/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary show-all-btn research-show-all">
+              Show All
+          </a>
+        </div>
+
+
+        <div class="research-grid">
+
+            <article class="card research-card reveal">
+                <div>
+                    <span class="research-badge">Research Paper</span>
+                    <h3>Neural Networks: Foundations &amp; Evolution</h3>
+                    <p>From early perceptrons to modern deep learning, this paper reviews the ideas behind neural networks.</p>
+                </div>
+                <div>
+                    <a
+                        href="papers/neural-networks-review.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="verify">
+
+                        Read paper
+
+                    </a>
+                </div>
+            </article>
+
+            <article class="card research-card reveal">
+                <div>
+                    <span class="research-badge">Research Paper</span>
+                    <h3>Algorithmic Complexity &amp; Performance</h3>
+                    <p>How time and space complexity shape software speed, scalability, and resource use.</p>
+                </div>
+                <div>
+                    <a
+                        href="papers/algorithmic-complexity-performance.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="verify">
+
+                        Read paper
+
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HONORS & PRIZES
+     ========================================================= -->
+
+<section id="honors">
+
+    <div class="container">
+
+        <div class="section-heading-row reveal">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    Recognition
+                </span>
+
+                <h2>
+                    Honors &amp; Prizes
+                </h2>
+
+                <p>
+                    Two CodeChef contest podium finishes.
+                </p>
+
+            </div>
+
+            <a
+                href="https://www.linkedin.com/in/shehab-saad-b8a316341/details/honors/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary show-all-btn">
+
+                Show All →
+
+            </a>
+
+        </div>
+
+
+        <div class="honors-grid">
+
+            <div class="card honor-card reveal">
+                <div class="honor-medal">🥇</div>
+                <div class="honor-info">
+                    <h3>1st Place – CodeChef Starters 268C</h3>
+                    <p>Competitive Programming • CodeChef</p>
+                </div>
+            </div>
+
+            <div class="card honor-card reveal">
+                <div class="honor-medal">🥉</div>
+                <div class="honor-info">
+                    <h3>3rd Place – CodeChef Starters 269B</h3>
+                    <p>Competitive Programming • CodeChef</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
      CERTIFICATES
      ========================================================= -->
 
@@ -3856,7 +5003,9 @@
 
     <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading-row reveal">
+
+          <div class="section-heading">
 
             <span class="eyebrow">
                 Credentials
@@ -3884,7 +5033,7 @@
                 <div class="cert-top">
 
                     <div class="cert-logo">
-                        H
+                        <img src="images/certs/harvard-logo.png" alt="Harvard University logo" loading="lazy" decoding="async">
                     </div>
 
                     <span class="cert-year">
@@ -3921,7 +5070,7 @@
                 <div class="cert-top">
 
                     <div class="cert-logo">
-                        M
+                        <img src="images/certs/microsoft-logo.png" alt="Microsoft logo" loading="lazy" decoding="async">
                     </div>
 
                     <span class="cert-year">
@@ -3956,7 +5105,7 @@
                 <div class="cert-top">
 
                     <div class="cert-logo">
-                        IBM
+                        <img src="images/certs/ibm-logo.png" alt="IBM logo" loading="lazy" decoding="async">
                     </div>
 
                     <span class="cert-year">
@@ -3993,7 +5142,7 @@
                 <div class="cert-top">
 
                     <div class="cert-logo">
-                        G
+                        <img src="images/certs/google-logo.png" alt="Google logo" loading="lazy" decoding="async">
                     </div>
 
                     <span class="cert-year">
@@ -4021,6 +5170,63 @@
 
             </div>
 
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     VOLUNTEERING EXPERIENCE
+     ========================================================= -->
+
+<section id="volunteering">
+
+    <div class="container">
+
+        <div class="section-heading-row reveal">
+
+          <div class="section-heading">
+
+            <span class="eyebrow">
+                Community
+            </span>
+
+            <h2>
+                Volunteering Experience
+            </h2>
+
+            <p>
+                Teaching technology and building projects with local communities.
+            </p>
+
+          </div>
+        </div>
+
+
+        <div class="volunteering-grid">
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/volunteering/khayrocom.png" alt="Khayrocom Association logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Projects Builder &amp; Presenter</h3>
+                    <div class="exp-company">Khayrocom Association</div>
+                </div>
+            </div>
+
+            <div class="card exp-card reveal">
+                <div class="exp-logo">
+                    <img src="images/volunteering/egypt-the-dream.png" alt="Egypt the Dream for Development and Innovation logo" loading="lazy" decoding="async">
+                </div>
+                <div class="exp-info">
+                    <h3>Technical Instructor</h3>
+                    <div class="exp-company">Egypt the Dream for Development and Innovation</div>
+                </div>
+            </div>
 
         </div>
 
@@ -4109,23 +5315,7 @@
             class="sketchfab-preview"
             aria-label="Explore 3D models on Sketchfab">
 
-            <div class="sketchfab-logo">
-
-                <div class="sketchfab-cube">
-
-                    <div class="cube-top"></div>
-
-                    <div class="cube-left"></div>
-
-                    <div class="cube-right"></div>
-
-                </div>
-
-                <div class="sketchfab-word">
-                    Sketchfab
-                </div>
-
-            </div>
+            <img src="images/sketchfab-preview.jpg" alt="Sketchfab 3D Models preview" loading="lazy" decoding="async">
 
             <div class="sketchfab-hint">
                 Explore 3D Models ↗
@@ -4201,7 +5391,7 @@
      CV
      ========================================================= -->
 
-<section>
+<section id="resume">
 
     <div class="container">
 
@@ -4592,7 +5782,7 @@
                 id="certificateImage"
                 class="certificate-image"
                 alt="Certificate"
-                style="display:none;">
+                style="display:none;" loading="lazy" decoding="async">
 
 
             <iframe
@@ -5050,7 +6240,123 @@ const arabicText = {
     "Explore 3D models on Sketchfab": "استكشف نماذج ثلاثية الأبعاد على Sketchfab",
     "Shehab Saad logo": "شعار شهاب سعد",
     "Shehab Saad 3D Model One": "نموذج شهاب سعد ثلاثي الأبعاد الأول",
-    "Shehab Saad 3D Model Three": "نموذج شهاب سعد ثلاثي الأبعاد الثالث"
+    "Shehab Saad 3D Model Three": "نموذج شهاب سعد ثلاثي الأبعاد الثالث",
+    "Experience": "الخبرات",
+    "Research": "الأبحاث",
+    "Honors": "الجوائز",
+    "Volunteering": "التطوع",
+    "Organizations": "مؤسسات",
+    "People Impacted": "أشخاص مستفيدون",
+    "Awards & Achievements": "جوائز وإنجازات",
+    "Selected Work": "أعمال مختارة",
+    "Featured Projects": "المشاريع المميزة",
+    "Projects that represent some of my favorite work.": "مشاريع تمثل مجموعة من أبرز أعمالي المفضلة.",
+    "Featured Website": "موقع مميز",
+    "An offline gaming platform bringing multiple games together.": "منصة ألعاب تعمل دون اتصال وتجمع عدة ألعاب معًا.",
+    "A digital magazine for stories, ideas and articles.": "مجلة رقمية للقصص والأفكار والمقالات.",
+    "Lamma": "لمة",
+    "A platform for communication, communities and sharing.": "منصة للتواصل وبناء المجتمعات والمشاركة.",
+    "Connect": "Connect",
+    "A digital platform designed to bring people and connections together.": "منصة رقمية مصممة لجمع الناس وبناء الروابط معًا.",
+    "COMING SOON": "قريبًا",
+    "Benaa": "بناء",
+    "Something new is taking shape. A new experience is on its way.": "شيء جديد يتشكل الآن. تجربة جديدة في طريقها إليكم.",
+    "Complete Collection": "المجموعة الكاملة",
+    "All Projects": "جميع المشاريع",
+    "Explore all my games, websites and applications.": "استكشف جميع ألعابي ومواقعي وتطبيقاتي.",
+    "An offline gaming platform that brings multiple mini-games together in one place.": "منصة ألعاب تعمل دون اتصال وتجمع عدة ألعاب مصغرة في مكان واحد.",
+    "A modern digital platform designed to bring people together through seamless communication, community interaction, and content sharing": "منصة رقمية حديثة مصممة لجمع الناس من خلال التواصل السلس والتفاعل المجتمعي ومشاركة المحتوى.",
+    "Multiplayer Game": "لعبة جماعية",
+    "Communication": "تواصل",
+    "Social Networking": "تواصل اجتماعي",
+    "Community": "مجتمع",
+    "Content Sharing": "مشاركة المحتوى",
+    "A digital platform designed to bring people together through communication, connections and an engaging social experience.": "منصة رقمية مصممة لجمع الناس عبر التواصل والروابط وتجربة اجتماعية تفاعلية.",
+    "Social Platform": "منصة اجتماعية",
+    "Connections": "روابط",
+    "Web App": "تطبيق ويب",
+    "Interactive": "تفاعلي",
+    "Benaa | بناء": "بناء | Benaa",
+    "A new project is taking shape. Stay tuned for something built with a vision.": "مشروع جديد قيد الإنشاء. ترقبوا عملاً بُني برؤية خاصة.",
+    "Coming Soon": "قريبًا",
+    "In Development": "قيد التطوير",
+    "New Experience": "تجربة جديدة",
+    "Google": "Google",
+    "Google Gemini Certification for Students (K12)": "شهادة Google Gemini للطلاب (K12)",
+    "Career": "المسيرة المهنية",
+    "Companies, studios, and organizations I've worked with.": "الشركات والاستوديوهات والمؤسسات التي عملت معها.",
+    "Show All →": "عرض الكل ←",
+    "Front End Developer": "مطور واجهات أمامية",
+    "Vytron Systems": "Vytron Systems",
+    "Web Developer Intern": "متدرب تطوير ويب",
+    "Juniors": "Juniors",
+    "Front End Developer Intern": "متدرب تطوير واجهات أمامية",
+    "Zetheta": "Zetheta",
+    "Founder & Lead Developer": "المؤسس والمطور الرئيسي",
+    "ShadowCore Games": "ShadowCore Games",
+    "Research & Projects Member/Organizer": "عضو ومنظم في الأبحاث والمشاريع",
+    "International Science Youth Community (ISYC)": "مجتمع الشباب العلمي الدولي (ISYC)",
+    "Publications": "الأبحاث والمنشورات",
+    "Research & Papers": "الأبحاث والأوراق العلمية",
+    "Two papers on neural networks and software performance.": "بحثان عن الشبكات العصبية وأداء البرمجيات.",
+    "Neural Networks: Foundations & Evolution": "الشبكات العصبية: الأسس والتطور",
+    "From early perceptrons to modern deep learning, this paper reviews the ideas behind neural networks.": "مراجعة لأفكار الشبكات العصبية من البيرسبترون الأول إلى التعلم العميق الحديث.",
+    "Algorithmic Complexity & Performance": "التعقيد الخوارزمي والأداء",
+    "How time and space complexity shape software speed, scalability, and resource use.": "كيف يؤثر التعقيد الزمني والمكاني في سرعة البرمجيات وقابليتها للتوسع واستهلاك الموارد.",
+    "Theoretical research exploring neural network architectures and algorithmic software performance.": "أبحاث نظرية تستكشف معماريات الشبكات العصبية وأداء البرمجيات الخوارزمي.",
+    "Research Paper": "ورقة بحثية",
+    "The Foundations and Evolution of Neural Networks: A Comprehensive Theoretical Review": "أسس وتطور الشبكات العصبية: مراجعة نظرية شاملة",
+    "A theoretical review tracing the mathematical foundations, architectures, learning mechanisms, and historical evolution of artificial neural networks—from early perceptron concepts to modern deep learning.": "مراجعة نظرية تتتبع الأسس الرياضية والمعماريات وآليات التعلم والتطور التاريخي للشبكات العصبية الاصطناعية — من مفاهيم البيرسبترون الأولى إلى التعلم العميق الحديث.",
+    "Read Paper →": "اقرأ البحث ←",
+    "Read paper": "اقرأ البحث",
+    "The Role of Algorithmic Complexity in Modern Software Performance: A Theoretical Examination": "دور التعقيد الخوارزمي في أداء البرمجيات الحديثة: دراسة نظرية",
+    "A theoretical examination of how algorithmic time and space complexity govern software performance, scalability, resource utilization, and optimization in modern computing systems.": "دراسة نظرية توضح كيف يتحكم التعقيد الزمني والمكاني للخوارزميات في أداء البرمجيات وقابليتها للتوسع واستهلاك الموارد وتحسينها في أنظمة الحوسبة الحديثة.",
+    "Recognition": "التكريمات",
+    "Honors & Prizes": "الجوائز والتكريمات",
+    "Two CodeChef contest podium finishes.": "مركزان متقدمان في مسابقات CodeChef.",
+    "Competitive programming awards and achievements.": "جوائز وإنجازات في البرمجة التنافسية.",
+    "1st Place – CodeChef Starters 268C": "المركز الأول – CodeChef Starters 268C",
+    "3rd Place – CodeChef Starters 269B": "المركز الثالث – CodeChef Starters 269B",
+    "Competitive Programming • CodeChef": "البرمجة التنافسية • CodeChef",
+    "Volunteering Experience": "الخبرة التطوعية",
+    "Selected roles across software, research, and game development.": "أدوار مختارة في تطوير البرمجيات والأبحاث والألعاب.",
+    "Teaching technology and building projects with local communities.": "تعليم التقنية وبناء المشاريع مع المجتمعات المحلية.",
+    "Contributing to technical education, youth initiatives, and community projects.": "المساهمة في التعليم التقني والمبادرات الشبابية والمشاريع المجتمعية.",
+    "Projects Builder & Presenter": "منشئ ومقدم مشاريع",
+    "Khayrocom Association": "جمعية خيركم",
+    "Technical Instructor": "مدرب تقني",
+    "Egypt the Dream for Development and Innovation": "مصر الحلم للتنمية والابتكار",
+    "GameVerse icon": "أيقونة GameVerse",
+    "Vora Magazine icon": "أيقونة مجلة Vora",
+    "Lamma icon": "أيقونة لمة",
+    "Connect icon": "أيقونة Connect",
+    "Benaa icon": "أيقونة بناء",
+    "Throne of Shadows banner": "غلاف عرش الظلال",
+    "Football Simulator banner": "غلاف محاكي كرة القدم",
+    "Pixel Kick banner": "غلاف ركلة بكسل",
+    "CyberFlip banner": "غلاف سايبر فليب",
+    "Ennabi Grill banner": "غلاف العنابي جريل",
+    "EmoGo banner": "غلاف EmoGo",
+    "Vora Magazine banner": "غلاف مجلة Vora",
+    "Azem Alquran banner": "غلاف عزم القرآن",
+    "Shehab Online Shop banner": "غلاف متجر شهاب الإلكتروني",
+    "GameVerse banner": "غلاف GameVerse",
+    "Readly banner": "غلاف Readly",
+    "Lamma banner": "غلاف لمة",
+    "Connect banner": "غلاف Connect",
+    "Benaa banner": "غلاف بناء",
+    "Harvard University logo": "شعار جامعة هارفارد",
+    "Microsoft logo": "شعار Microsoft",
+    "IBM logo": "شعار IBM",
+    "Google logo": "شعار Google",
+    "Vytron Systems logo": "شعار Vytron Systems",
+    "Juniors logo": "شعار Juniors",
+    "Zetheta logo": "شعار Zetheta",
+    "ShadowCore Games logo": "شعار ShadowCore Games",
+    "International Science Youth Community (ISYC) logo": "شعار مجتمع الشباب العلمي الدولي (ISYC)",
+    "Khayrocom Association logo": "شعار جمعية خيركم",
+    "Egypt the Dream for Development and Innovation logo": "شعار مصر الحلم للتنمية والابتكار",
+    "Sketchfab 3D Models preview": "معاينة نماذج Sketchfab ثلاثية الأبعاد"
 };
 
 let currentLanguage = localStorage.getItem("portfolio-language");
@@ -5146,40 +6452,87 @@ applyLanguage(currentLanguage);
 
 
 /* =========================================================
-   CURSOR GLOW
+   CUSTOM CURSOR
    ========================================================= */
 
-const cursor =
-    document.createElement("div");
-
-
-cursor.style.position = "fixed";
-cursor.style.width = "180px";
-cursor.style.height = "180px";
-cursor.style.borderRadius = "50%";
-cursor.style.pointerEvents = "none";
-cursor.style.zIndex = "-1";
-cursor.style.opacity = ".07";
-cursor.style.filter = "blur(50px)";
-cursor.style.background =
-    "var(--primary)";
-cursor.style.transform =
-    "translate(-50%,-50%)";
-
-
+const cursor = document.createElement("div");
+cursor.className = "custom-cursor";
+cursor.setAttribute("aria-hidden", "true");
+cursor.innerHTML = '<span class="custom-cursor-label"></span>';
 document.body.appendChild(cursor);
 
+const cursorFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const cursorLabel = cursor.querySelector(".custom-cursor-label");
+const cursorKinds = ["btn", "project", "cert", "research", "honor", "exp", "model", "social"];
+const cursorStateClasses = cursorKinds.map(kind => `is-${kind}`);
+let cursorX = -100;
+let cursorY = -100;
+let cursorTargetX = -100;
+let cursorTargetY = -100;
+let cursorFrame;
 
-document.addEventListener("mousemove", event => {
+function moveCustomCursor() {
+    cursorX += (cursorTargetX - cursorX) * 0.32;
+    cursorY += (cursorTargetY - cursorY) * 0.32;
+    cursor.style.left = `${cursorX}px`;
+    cursor.style.top = `${cursorY}px`;
+    if (Math.abs(cursorTargetX - cursorX) > 0.2 || Math.abs(cursorTargetY - cursorY) > 0.2) {
+        cursorFrame = requestAnimationFrame(moveCustomCursor);
+    } else {
+        cursorFrame = null;
+    }
+}
 
-    cursor.style.left =
-        event.clientX + "px";
+function updateCustomCursor(event) {
+    if (!cursorFinePointer.matches) return;
+    cursorTargetX = event.clientX;
+    cursorTargetY = event.clientY;
+    cursor.classList.add("is-visible");
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(moveCustomCursor);
 
+    const target = event.target.closest("a, button, [role='button'], .filter-btn, .verify, .project-card, .featured-project-card, .cert-card, .exp-card, .research-card, .honor-card, .model-card, .skill, .stat, .info-row, .tag, .social, .about-card, .cv-card, .cv-mini, .contact-card, .cv-point");
+    cursor.classList.remove("is-hover", ...cursorStateClasses);
+    cursor.classList.toggle("has-label", Boolean(target));
+    if (!target) {
+        cursorLabel.textContent = "";
+        return;
+    }
 
-    cursor.style.top =
-        event.clientY + "px";
+    let kind = "btn";
+    if (target.matches(".project-card, .featured-project-card")) kind = "project";
+    else if (target.matches(".cert-card")) kind = "cert";
+    else if (target.matches(".research-card")) kind = "research";
+    else if (target.matches(".honor-card")) kind = "honor";
+    else if (target.matches(".exp-card")) kind = "exp";
+    else if (target.matches(".model-card")) kind = "model";
+    else if (target.matches(".social")) kind = "social";
+    cursor.classList.add("is-hover", `is-${kind}`);
+    cursorLabel.textContent = kind === "project" ? "VIEW" : kind === "btn" ? "GO" : "✦";
+}
 
-});
+if (cursorFinePointer.matches) {
+    document.addEventListener("pointermove", updateCustomCursor, { passive: true });
+    document.addEventListener("pointerover", updateCustomCursor, { passive: true });
+    document.addEventListener("pointerout", event => {
+        // pointerout may fire while crossing between nested children; only reset
+        // when the pointer is no longer inside any interactive target.
+        if (event.relatedTarget?.closest?.("a, button, [role='button'], .filter-btn, .verify, .project-card, .featured-project-card, .cert-card, .exp-card, .research-card, .honor-card, .model-card, .skill, .stat, .info-row, .tag, .social, .about-card, .cv-card, .cv-mini, .contact-card, .cv-point")) return;
+        cursor.classList.remove("is-hover", ...cursorStateClasses);
+        cursor.classList.remove("has-label");
+        cursorLabel.textContent = "";
+    }, { passive: true });
+    document.addEventListener("pointerdown", () => cursor.classList.add("is-click"));
+    document.addEventListener("pointerup", () => cursor.classList.remove("is-click"));
+    document.addEventListener("pointerleave", () => {
+        cursor.classList.remove("is-visible", "is-hover", "has-label", ...cursorStateClasses);
+        cursorLabel.textContent = "";
+    });
+    cursorFinePointer.addEventListener?.("change", event => {
+        cursor.classList.toggle("is-visible", false);
+        if (event.matches) document.addEventListener("pointermove", updateCustomCursor, { passive: true });
+        else document.removeEventListener("pointermove", updateCustomCursor);
+    });
+}
 
 
 /* =========================================================
