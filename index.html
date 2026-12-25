@@ -21,6 +21,7 @@
         Shehab Saad — Software Developer
     </title>
     <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
 
 
     <!-- =====================================================
@@ -1019,12 +1020,18 @@
             border-radius: 12px;
 
             color: var(--primary);
-
-            background:
-                rgba(14,165,233,.08);
+            background: #fff;
+            border: 1px solid rgba(15, 23, 42, .08);
 
             font-size: 12px;
             font-weight: 900;
+        }
+
+        .skill-icon img {
+            display: block;
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
         }
 
 
@@ -1287,6 +1294,9 @@
 
 
         .project-link {
+            appearance: none;
+            font-family: inherit;
+            cursor: pointer;
             flex: 1;
 
             padding: 10px;
@@ -1318,6 +1328,22 @@
             border-color: transparent;
             background: linear-gradient(135deg, var(--primary), #06b6d4);
             box-shadow: 0 8px 20px rgba(14,165,233,.2);
+        }
+
+
+        .project-details-trigger,
+        .project-details-trigger:hover {
+            color: #fff;
+            border-color: transparent;
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            transform: none;
+            transition: filter .16s ease, box-shadow .16s ease;
+            backface-visibility: hidden;
+        }
+
+        .project-details-trigger:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 5px 14px rgba(2, 132, 199, .22);
         }
 
 
@@ -3439,7 +3465,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 16px;
-    background: rgba(255,255,255,.055);
+    background: #fff;
 }
 
 .exp-logo img {
@@ -3448,6 +3474,7 @@
     object-fit: contain;
     padding: 7px;
     border-radius: 11px;
+    background: #fff;
 }
 
 .exp-info { min-width: 0; }
@@ -3456,6 +3483,166 @@
     margin: 0 0 6px;
     font-size: 14px;
     line-height: 1.4;
+}
+
+.volunteer-detail-card {
+    cursor: pointer;
+}
+
+.volunteer-more {
+    display: inline-flex;
+    margin-top: 10px;
+    color: #059669;
+    font-size: 11px;
+    font-weight: 800;
+    transition: transform .25s ease, color .25s ease;
+}
+
+.volunteer-more::after {
+    content: "↗";
+    margin-inline-start: 6px;
+    transition: transform .25s ease;
+}
+
+.volunteer-detail-card:hover .volunteer-more::after {
+    transform: translate(2px, -2px);
+}
+
+.site-detail-modal {
+    position: fixed;
+    z-index: 7000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.site-detail-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.site-detail-backdrop {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(3, 8, 20, .72);
+    backdrop-filter: blur(12px);
+}
+
+.site-detail-dialog {
+    position: relative;
+    width: min(650px, 100%);
+    max-height: min(88vh, 800px);
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--surface-solid);
+    box-shadow: 0 35px 100px rgba(0,0,0,.38);
+    transform: translateY(18px) scale(.98);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.site-detail-modal.open .site-detail-dialog { transform: translateY(0) scale(1); }
+
+.site-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    background: #fff;
+}
+
+.site-detail-image.fit-edfdi {
+    height: 300px;
+    padding: 14px;
+    box-sizing: border-box;
+    object-fit: contain;
+}
+
+.site-detail-image[hidden] { display: none; }
+
+.site-detail-copy { padding: clamp(22px, 5vw, 34px); }
+
+.site-detail-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.site-detail-copy h2 {
+    margin: 0 42px 12px 0;
+    font-size: clamp(23px, 4vw, 32px);
+    line-height: 1.2;
+}
+
+[dir="rtl"] .site-detail-copy h2 { margin: 0 0 12px 42px; }
+
+.site-detail-copy p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.site-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.site-detail-tags:empty { display: none; }
+
+.site-detail-tags span {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(14,165,233,.07);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.site-detail-action { margin-top: 23px; }
+.site-detail-action[hidden] { display: none; }
+
+.site-detail-close {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(10,15,25,.68);
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.site-detail-close:hover { transform: rotate(90deg); background: var(--primary); }
+
+body.modal-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    .site-detail-modal, .site-detail-dialog, .site-detail-close, .volunteer-more::after {
+        transition: none !important;
+    }
 }
 
 .exp-company {
@@ -3617,6 +3804,48 @@
     background: var(--primary);
     box-shadow: 0 10px 25px rgba(14,165,233,.25);
 }
+
+        /* Final detail-button override: keep its fixed color and animate only gently. */
+        .project-links .project-details-trigger {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            color: #fff;
+            border-color: transparent;
+            background-image: linear-gradient(110deg, #0284c7 0%, #0891b2 48%, #06b6d4 100%);
+            background-size: 220% 100%;
+            background-position: 0% 50%;
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(2, 132, 199, .12);
+            transition: background-position .48s cubic-bezier(.22,1,.36,1), filter .38s ease, box-shadow .38s ease;
+            will-change: background-position, filter, box-shadow;
+        }
+
+        .project-links .project-details-trigger::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.42) 50%, transparent 75%);
+            transform: translateX(-140%);
+            transition: transform .62s cubic-bezier(.22,1,.36,1);
+            pointer-events: none;
+        }
+
+        .project-links .project-details-trigger:hover,
+        .project-links .project-details-trigger:focus-visible {
+            color: #fff;
+            border-color: transparent;
+            background-position: 100% 50%;
+            transform: translateY(0);
+            filter: brightness(1.13) saturate(1.16);
+            box-shadow: 0 9px 24px rgba(2, 132, 199, .38);
+        }
+
+        .project-links .project-details-trigger:hover::after,
+        .project-links .project-details-trigger:focus-visible::after {
+            transform: translateX(140%);
+        }
 
     </style>
 
@@ -3941,7 +4170,7 @@
             <div class="stat">
 
                 <div class="stat-number">
-                    1000s
+                    10000s
                 </div>
 
                 <div
@@ -4099,7 +4328,7 @@
                     <div class="skill">
 
                         <div class="skill-icon">
-                            &lt;/&gt;
+                            <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML, CSS, and JavaScript" loading="lazy" decoding="async">
                         </div>
 
                         <div class="skill-text">
@@ -4119,9 +4348,7 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            TS
-                        </div>
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4140,9 +4367,31 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            C#
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" loading="lazy" decoding="async"></div>
+
+                        <div class="skill-text">
+                            <strong>React</strong>
+                            <small>Front-End Development</small>
                         </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="Node.js" loading="lazy" decoding="async"></div>
+
+                        <div class="skill-text">
+                            <strong>Node.js</strong>
+                            <small>Backend Development</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-icon"><img src="images/c-family.svg" alt="C, C++, and C#" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4161,9 +4410,7 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            PY
-                        </div>
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4182,9 +4429,7 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            GD
-                        </div>
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/godotengine/478CBF" alt="Godot" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4203,9 +4448,7 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            U
-                        </div>
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/unity/222C37" alt="Unity" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4224,9 +4467,7 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            3D
-                        </div>
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/blender/F5792A" alt="Blender" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4245,9 +4486,7 @@
 
                     <div class="skill">
 
-                        <div class="skill-icon">
-                            DB
-                        </div>
+                        <div class="skill-icon"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="SQL and PHP" loading="lazy" decoding="async"></div>
 
                         <div class="skill-text">
 
@@ -4538,7 +4777,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehab-dev-7.itch.io/throne-of-shadows" class="project-link">Game Page</a>
-                            <a href="https://shehab-dev-7.itch.io/throne-of-shadows" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="throne-of-shadows">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4561,7 +4800,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehab-dev-7.itch.io/football-simulator" class="project-link">Play</a>
-                            <a href="https://shehab-dev-7.itch.io/football-simulator" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="football-simulator">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4584,7 +4823,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehab-dev-7.itch.io/pixel-kick" class="project-link">Play</a>
-                            <a href="https://shehab-dev-7.itch.io/pixel-kick" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="pixel-kick">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4607,7 +4846,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehab-dev-7.itch.io/cyberflip" class="project-link">Play</a>
-                            <a href="https://shehab-dev-7.itch.io/cyberflip" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="cyberflip">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4630,7 +4869,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://ennabi-grills.netlify.app/" class="project-link">Visit</a>
-                            <a href="https://ennabi-grills.netlify.app/" class="project-link">Preview</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="ennabi-grill">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4653,7 +4892,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehabsaad71.github.io/emoji/" class="project-link">Open</a>
-                            <a href="https://shehabsaad71.github.io/emoji/" class="project-link">Preview</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="emogo">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4676,7 +4915,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://vora.rf.gd" class="project-link">Visit</a>
-                            <a href="https://vora.rf.gd/about" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="vora-magazine">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4699,7 +4938,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://azemalquran.netlify.app/" class="project-link">Visit</a>
-                            <a href="https://azemalquran.netlify.app/" class="project-link">Preview</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="azem-alquran">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4722,7 +4961,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehabsaad71.github.io/online-shop/" class="project-link">Visit</a>
-                            <a href="https://shehabsaad71.github.io/online-shop/" class="project-link">Preview</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="shehab-online-shop">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4745,7 +4984,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://gameverse-sandy.vercel.app/" class="project-link">App</a>
-                            <a href="https://gameverse-sandy.vercel.app/" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="gameverse">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4768,7 +5007,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://shehabsaad71.github.io/readly-website/" class="project-link">App</a>
-                            <a href="https://shehabsaad71.github.io/readly-website/" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="readly">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4791,7 +5030,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://lamma.is-local.host/" class="project-link">App</a>
-                            <a href="https://lamma.is-local.host/" class="project-link">Details</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="lamma">Details</button>
                         </div>
                     </div>
                 </article>
@@ -4814,7 +5053,7 @@
                         </div>
                         <div class="project-links">
                             <a href="https://connect-61on.onrender.com/" class="project-link">App</a>
-                            <a href="https://connect-61on.onrender.com/" class="project-link">Visit</a>
+                            <button type="button" class="project-link project-details-trigger" data-project-key="connect">Details</button>
                         </div>
                     </div>
                 </article>
@@ -5208,23 +5447,25 @@
 
         <div class="volunteering-grid">
 
-            <div class="card exp-card reveal">
+            <div class="card exp-card reveal volunteer-detail-card" role="button" tabindex="0" aria-haspopup="dialog" data-volunteer-key="khayrkom">
                 <div class="exp-logo">
                     <img src="images/volunteering/khayrocom.png" alt="Khayrocom Association logo" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-info">
                     <h3>Projects Builder &amp; Presenter</h3>
                     <div class="exp-company">Khayrocom Association</div>
+                    <span class="volunteer-more">View contribution</span>
                 </div>
             </div>
 
-            <div class="card exp-card reveal">
+            <div class="card exp-card reveal volunteer-detail-card" role="button" tabindex="0" aria-haspopup="dialog" data-volunteer-key="edfdi">
                 <div class="exp-logo">
                     <img src="images/volunteering/egypt-the-dream.png" alt="Egypt the Dream for Development and Innovation logo" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-info">
                     <h3>Technical Instructor</h3>
                     <div class="exp-company">Egypt the Dream for Development and Innovation</div>
+                    <span class="volunteer-more">View contribution</span>
                 </div>
             </div>
 
@@ -5751,6 +5992,22 @@
      exist when the script runs.
      ========================================================= -->
 
+<div class="site-detail-modal" id="siteDetailModal" aria-hidden="true">
+    <div class="site-detail-backdrop" data-detail-dismiss>
+        <section class="site-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="siteDetailTitle">
+            <button class="site-detail-close" type="button" aria-label="Close details" data-detail-dismiss>&times;</button>
+            <img class="site-detail-image" id="siteDetailImage" alt="" hidden>
+            <div class="site-detail-copy">
+                <span class="site-detail-label" id="siteDetailLabel"></span>
+                <h2 id="siteDetailTitle"></h2>
+                <p id="siteDetailDescription"></p>
+                <div class="site-detail-tags" id="siteDetailTags"></div>
+                <a class="btn btn-primary site-detail-action" id="siteDetailAction" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </section>
+    </div>
+</div>
+
 <div
     class="certificate-modal"
     id="certificateModal"
@@ -6096,6 +6353,7 @@ const arabicText = {
     "Skills & Technologies": "المهارات والتقنيات",
     "HTML / CSS / JS": "HTML / CSS / JavaScript",
     "Front-End Development": "تطوير الواجهات الأمامية",
+    "Backend Development": "تطوير الواجهات الخلفية",
     "TypeScript": "TypeScript",
     "Modern Web Development": "تطوير الويب الحديث",
     "C# / C / C++": "C# / C / C++",
@@ -6319,6 +6577,7 @@ const arabicText = {
     "3rd Place – CodeChef Starters 269B": "المركز الثالث – CodeChef Starters 269B",
     "Competitive Programming • CodeChef": "البرمجة التنافسية • CodeChef",
     "Volunteering Experience": "الخبرة التطوعية",
+    "View contribution": "عرض المساهمة",
     "Selected roles across software, research, and game development.": "أدوار مختارة في تطوير البرمجيات والأبحاث والألعاب.",
     "Teaching technology and building projects with local communities.": "تعليم التقنية وبناء المشاريع مع المجتمعات المحلية.",
     "Contributing to technical education, youth initiatives, and community projects.": "المساهمة في التعليم التقني والمبادرات الشبابية والمشاريع المجتمعية.",
@@ -6449,6 +6708,101 @@ document.getElementById("languageBtn").addEventListener("click", () => {
 });
 
 applyLanguage(currentLanguage);
+
+/* Localized project and community detail dialogs */
+const portfolioDetails = {
+  projects: {
+    "throne-of-shadows": ["Throne of Shadows", "عرش الظلال", "A dark fantasy RPG following Hugo through the Great Tournament, with tactical battles, meaningful choices, and a branching story.", "لعبة تقمص أدوار فانتازية مظلمة عن رحلة هوجو في البطولة الكبرى، تجمع المعارك التكتيكية والاختيارات المؤثرة والقصة المتفرعة."],
+    "football-simulator": ["Football Simulator", "محاكي كرة القدم", "A 3D football simulation built around tactical decisions and team management, with player ratings across 12 roles.", "محاكاة كرة قدم ثلاثية الأبعاد تركز على الخطط وإدارة الفريق، مع تقييمات للاعبين عبر 12 دورًا تكتيكيًا."],
+    "pixel-kick": ["Pixel Kick", "ركلة بكسل", "A quick two-player pixel-art football game with custom ball physics, match timers, and keyboard or touchscreen controls.", "لعبة كرة قدم سريعة للاعبين بأسلوب البكسل، مع فيزياء مخصصة للكرة ومؤقتات وتحكم بلوحة المفاتيح أو اللمس."],
+    cyberflip: ["CyberFlip", "سايبر فليب", "A futuristic endless runner focused on quick reactions, rising difficulty, and high scores.", "لعبة جري لا نهائي بطابع مستقبلي تعتمد على سرعة رد الفعل وتزايد الصعوبة وتحقيق أعلى نتيجة."],
+    "ennabi-grill": ["Ennabi Grill", "عنابي جريل", "A responsive restaurant website concept presenting the restaurant, menu, and featured dishes in a clean modern layout.", "تصور لموقع مطعم متجاوب يعرض المطعم وقائمة الطعام والأطباق المميزة بتصميم عصري واضح."],
+    emogo: ["EmoGo", "إيموجو", "An emoji discovery tool with search and categories for quickly finding and copying emojis.", "أداة لاكتشاف الإيموجي والبحث حسب الفئات للعثور على الرموز ونسخها بسرعة."],
+    "vora-magazine": ["Vora Magazine", "مجلة Vora", "A digital publishing platform for articles, stories, and ideas, designed for a comfortable reading experience.", "منصة نشر رقمية للمقالات والقصص والأفكار، مصممة لتوفير تجربة قراءة مريحة."],
+    "azem-alquran": ["Azem Alquran", "عزم القرآن", "An accessible Islamic platform created for Khayrkom Association, bringing Quran resources and community-focused content together.", "منصة إسلامية سهلة الوصول طُورت لجمعية خيركم، وتجمع موارد القرآن الكريم ومحتوى يخدم المجتمع."],
+    "shehab-online-shop": ["Shehab Online Shop", "متجر شهاب الإلكتروني", "An experimental e-commerce interface featuring product catalogs, category browsing, and search.", "واجهة تجريبية للتجارة الإلكترونية تضم كتالوج منتجات وتصفحًا حسب الفئات وخاصية بحث."],
+    gameverse: ["GameVerse", "GameVerse", "A cross-platform hub with 20+ arcade, puzzle, sports, and classic games, offline play, saved scores, and customizable settings.", "منصة متعددة المنصات تضم أكثر من 20 لعبة أركيد وألغاز ورياضة وألعاب كلاسيكية، مع اللعب دون إنترنت وحفظ النتائج وإعدادات قابلة للتخصيص."],
+    readly: ["Readly", "Readly", "A browser-based PDF reader designed for accessible reading, with text-to-speech support.", "قارئ PDF يعمل في المتصفح للقراءة سهلة الوصول، مع دعم تحويل النص إلى كلام."],
+    lamma: ["Lamma", "لمّة", "A full-stack social and community platform for communication, content sharing, and bringing people together.", "منصة اجتماعية ومجتمعية متكاملة للتواصل ومشاركة المحتوى وتقريب الناس من بعضهم."],
+    connect: ["Connect", "Connect", "A full-stack social platform centered on connections and community interaction, with communication and sharing tools.", "منصة اجتماعية متكاملة تركز على التواصل والتفاعل المجتمعي، وتوفر أدوات للمحادثة ومشاركة المحتوى."]
+  },
+  volunteering: {
+    khayrkom: ["Projects Builder & Presenter", "منفذ ومقدم مشاريع", "Khayrkom Association", "جمعية خيركم", "Designed and developed Azem Alquran, an accessible Quran and Islamic-content platform. Presented the finished platform to the association and joined community outreach.", "صممت وطورت منصة عزم القرآن لموارد القرآن والمحتوى الإسلامي بطريقة سهلة الوصول. قدمت المنصة لمسؤولي الجمعية وشاركت في أنشطة تواصل مجتمعي."],
+    edfdi: ["Technical Instructor", "مدرب تقني", "Egypt the Dream Foundation for Development & Innovation", "مؤسسة مصر الحلم للتنمية والابتكار", "Delivered programming and technology courses, turning computer science and software engineering topics into practical, accessible lessons.", "قدمت دورات في البرمجة والتقنية، وحولت موضوعات علوم الحاسب وهندسة البرمجيات إلى دروس عملية وميسرة."]
+  }
+};
+
+const detailModal = document.getElementById("siteDetailModal");
+const detailImage = document.getElementById("siteDetailImage");
+const detailLabel = document.getElementById("siteDetailLabel");
+const detailTitle = document.getElementById("siteDetailTitle");
+const detailDescription = document.getElementById("siteDetailDescription");
+const detailTags = document.getElementById("siteDetailTags");
+const detailAction = document.getElementById("siteDetailAction");
+let activeDetail = null;
+let detailReturnFocus = null;
+const volunteerDetailImages = {
+    khayrkom: "images/volunteering/khayrkom-project-placeholder.jpg",
+    edfdi: "images/volunteering/edfdi-teaching-placeholder.png"
+};
+
+function openDetailModal(type, key, card) {
+    const data = portfolioDetails[type]?.[key];
+    if (!data || !card) return;
+    activeDetail = { type, key, card };
+    detailReturnFocus = document.activeElement;
+    const ar = currentLanguage === "ar";
+    detailLabel.textContent = type === "projects" ? (ar ? "تفاصيل المشروع" : "PROJECT DETAILS") : (ar ? "مساهمة تطوعية" : "COMMUNITY CONTRIBUTION");
+    detailTitle.textContent = type === "projects" ? data[ar ? 1 : 0] : data[ar ? 1 : 0];
+    detailDescription.textContent = type === "projects"
+        ? data[ar ? 3 : 2]
+        : `${data[ar ? 3 : 2]}\n\n${data[ar ? 5 : 4]}`;
+    const image = card.querySelector("img");
+    const imageSource = type === "volunteering" ? volunteerDetailImages[key] : (image?.currentSrc || image?.src);
+    detailImage.classList.toggle("fit-edfdi", type === "volunteering" && key === "edfdi");
+    detailImage.hidden = !imageSource;
+    if (imageSource) {
+        detailImage.src = imageSource;
+        detailImage.alt = type === "volunteering" ? detailTitle.textContent : (image?.alt || detailTitle.textContent);
+    }
+    else { detailImage.removeAttribute("src"); detailImage.alt = ""; }
+    detailTags.replaceChildren();
+    if (type === "projects") {
+        card.querySelectorAll(".tag").forEach(tag => {
+            const chip = document.createElement("span"); chip.textContent = tag.textContent.trim(); detailTags.appendChild(chip);
+        });
+        const projectLink = card.querySelector(".project-links a");
+        detailAction.hidden = !projectLink;
+        if (projectLink) { detailAction.href = projectLink.href; detailAction.textContent = ar ? "افتح المشروع" : "Open project"; }
+    } else { detailAction.hidden = true; detailAction.removeAttribute("href"); }
+    detailModal.classList.add("open");
+    detailModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    detailModal.querySelector(".site-detail-close").focus();
+}
+
+function closeDetailModal() {
+    if (!detailModal.classList.contains("open")) return;
+    detailModal.classList.remove("open");
+    detailModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    activeDetail = null;
+    detailReturnFocus?.focus?.();
+}
+
+document.addEventListener("click", event => {
+    const detailsButton = event.target.closest(".project-details-trigger");
+    if (detailsButton) { openDetailModal("projects", detailsButton.dataset.projectKey, detailsButton.closest(".project-card")); return; }
+    const volunteer = event.target.closest(".volunteer-detail-card");
+    if (volunteer) { openDetailModal("volunteering", volunteer.dataset.volunteerKey, volunteer); return; }
+    if (event.target.matches("[data-detail-dismiss]")) closeDetailModal();
+});
+
+document.addEventListener("keydown", event => {
+    const volunteer = event.target.closest?.(".volunteer-detail-card");
+    if (volunteer && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); openDetailModal("volunteering", volunteer.dataset.volunteerKey, volunteer); }
+    if (event.key === "Escape") closeDetailModal();
+});
 
 
 /* =========================================================
